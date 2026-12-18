@@ -1,8 +1,10 @@
 require "test_helper"
 
 class PostsControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
   setup do
     @post = posts(:one)
+    sign_in @post.user
   end
 
   test "should get index" do
@@ -20,7 +22,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
       post posts_url, params: { post: { content: @post.content, title: @post.title, user_id: @post.user_id } }
     end
 
-    assert_redirected_to post_url(Post.last)
+    assert_redirected_to posts_url
+    assert_equal @post.content, Post.last.content
   end
 
   test "should show post" do

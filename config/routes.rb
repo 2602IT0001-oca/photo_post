@@ -13,7 +13,7 @@ Rails.application.routes.draw do
          as: :user_registration
   end
 
-  resources :mypages, only: [:show, :edit, :update]
+  resources :mypages, only: [ :show, :edit, :update ]
 
   resources :posts
 end

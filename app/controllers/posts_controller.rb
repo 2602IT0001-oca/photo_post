@@ -1,6 +1,6 @@
 class PostsController < ApplicationController
   before_action :set_owned_post,
-                only: [:edit, :update, :destroy]
+                only: [ :edit, :update, :destroy ]
 
   def index
     @posts = Post.with_attached_image.order(created_at: :desc)
