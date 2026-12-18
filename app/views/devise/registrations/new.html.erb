@@ -1,0 +1,59 @@
+<h2>サインアップ</h2>
+
+<%= form_with model: resource,
+              url: user_registration_path,
+              local: true do |f| %>
+
+  <%= render "devise/shared/error_messages",
+             resource: resource %>
+
+  <div class="field">
+    <%= f.label :name, "名前" %><br>
+
+    <%= f.text_field :name,
+                     autofocus: true,
+                     maxlength: 20,
+                     required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :email, "メールアドレス" %><br>
+
+    <%= f.email_field :email,
+                      autocomplete: "email",
+                      required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :icon, "アイコン画像" %><br>
+
+    <%= f.file_field :icon,
+                     accept: "image/jpeg,image/png,image/webp" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password, "パスワード" %>
+    <small>（6文字以上）</small><br>
+
+    <%= f.password_field :password,
+                         minlength: 6,
+                         autocomplete: "new-password",
+                         required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.label :password_confirmation,
+                "パスワードの確認" %><br>
+
+    <%= f.password_field :password_confirmation,
+                         autocomplete: "new-password",
+                         required: true %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "サインアップ" %>
+  </div>
+
+<% end %>
+
+<%= link_to "ログイン", new_user_session_path %>

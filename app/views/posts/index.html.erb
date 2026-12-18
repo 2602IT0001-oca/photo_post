@@ -1,0 +1,48 @@
+<h1>投稿一覧</h1>
+
+<% @posts.each do |post| %>
+
+  <div class="post-item">
+
+    <p>
+      <strong>タイトル:</strong>
+
+      <%= link_to post.title,
+                  post_path(post),
+                  class: "title-link" %>
+    </p>
+
+    <p>
+      <strong>投稿内容:</strong>
+      <span class="post-content"><%= post.content %></span>
+    </p>
+
+    <div class="image-row">
+      <strong>画像</strong>
+
+      <% if post.image.attached? %>
+
+        <%= image_tag post.image,
+                      size: "300x300",
+                      class: "small-image",
+                      alt: post.title %>
+
+      <% else %>
+
+        <%= image_tag "NoImage.png",
+                      size: "300x300",
+                      class: "small-image",
+                      alt: "画像なし" %>
+
+      <% end %>
+    </div>
+
+    <p>
+      <%= link_to "投稿詳細", post_path(post) %>
+    </p>
+
+  </div>
+
+<% end %>
+
+<%= link_to "新規投稿", new_post_path %>
